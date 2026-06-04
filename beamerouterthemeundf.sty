@@ -2,12 +2,52 @@
 
 \useoutertheme{infolines}
 
+% Replaces infolines headline by the default.
+\setbeamertemplate{headline}[default]
+
 % Override default sidebar right to get rid of logo.
 \defbeamertemplate*{sidebar right}{undf}
 {
   \vfill%
   \llap{\usebeamertemplate***{navigation symbols}\hskip0.1cm}%
   \vskip2pt%
+}
+
+\defbeamertemplate*{frametitle}{undf}[1][left]
+{%
+  \ifbeamercolorempty[bg]{frametitle}{}{\nointerlineskip}%
+  \@tempdima=\textwidth%
+  \advance\@tempdima by\beamer@leftmargin%
+  \advance\@tempdima by\beamer@rightmargin%
+  \begin{beamercolorbox}[sep=.5cm,#1,wd=\the\@tempdima]{frametitle}
+    \usebeamerfont{frametitle}%
+    \vbox{}\vskip-1ex%
+    \hbox to \linewidth{%
+      % Title area
+      \begin{minipage}[c]{0.64\linewidth}
+        \hspace{0.5em}
+        \if@tempswa\else\csname beamer@fte#1\endcsname\fi%
+        \strut\insertframetitle\strut\par%
+        \ifx\insertframesubtitle\@empty
+        \else
+          {
+           \hspace{0.5em}
+           \usebeamerfont{framesubtitle}%
+           \usebeamercolor[fg]{framesubtitle}%
+           \strut\insertframesubtitle\strut\par}%
+        \fi
+      \end{minipage}%
+      \hfill
+      % Logo area
+      \begin{minipage}[c]{0.34\linewidth}
+        \hfill
+        \insertlogo
+        \hspace{0.5em}
+      \end{minipage}%
+    }%
+    \vskip-1ex%
+    \if@tempswa\else\vskip-.3cm\fi% set inside beamercolorbox... evil here...
+  \end{beamercolorbox}%
 }
 
 \mode<all>
