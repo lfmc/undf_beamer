@@ -2,4 +2,12 @@
 
 \useoutertheme{infolines}
 
+% Override default sidebar right to get rid of logo.
+\defbeamertemplate*{sidebar right}{undf}
+{
+  \vfill%
+  \llap{\usebeamertemplate***{navigation symbols}\hskip0.1cm}%
+  \vskip2pt%
+}
+
 \mode<all>
