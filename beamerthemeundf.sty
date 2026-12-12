@@ -5,4 +5,12 @@
 \useoutertheme{undf}
 \usecolortheme{undf}
 
+% GPT code inspired by the memoir class implementation.
+\newcommand{\legend}[1]{%
+  {\usebeamerfont{caption}%
+   \usebeamercolor[fg]{caption}%
+   \par\smallskip
+   #1\par}
+}
+
 \mode<all>
