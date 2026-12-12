@@ -38,7 +38,18 @@
 
 \setbeamercolor*{titlelike}{parent=palette primary}
 
-\setbeamercolor{alerted text}{fg=undfBlue03}
-\setbeamercolor{example text}{fg=undfBlue03}
+\setbeamercolor{alerted text}{fg=undfGreen03}
+\setbeamercolor{example text}{fg=undfGray03}
+
+% >>> Beamer color theme orchid
+\setbeamercolor{block title}{use=structure,fg=white,bg=structure.fg!75!black}
+\setbeamercolor{block title alerted}{use=alerted text,fg=white,bg=alerted text.fg!75!black}
+\setbeamercolor{block title example}{use=example text,fg=white,bg=example text.fg!75!black}
+
+\setbeamercolor{block body}{parent=normal text,use=block title,bg=block title.bg!10!bg}
+\setbeamercolor{block body alerted}{parent=normal text,use=block title alerted,bg=block title alerted.bg!10!bg}
+\setbeamercolor{block body example}{parent=normal text,use=block title example,bg=block title example.bg!10!bg}
+% <<< Beamer color theme orchid
+
 
 \mode<all>
